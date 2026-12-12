@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Home Automation Beginner Manual &mdash; Asdale Dynamics, LLC</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #1f2937; max-width: 720px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  header { border-bottom: 2px solid #111827; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.75rem; margin: 0 0 8px 0; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin-top: 28px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 1.1rem; margin-top: 22px; }
+  .subtitle { color: #4b5563; font-size: 1rem; }
+  nav { margin: 16px 0; padding: 12px 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; }
+  nav a { margin-right: 16px; text-decoration: none; color: #2563eb; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: transparent; padding: 0; font-size: 0.9em; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0; background: #f9fafb; }
+  .card h3 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+  th { background: #e2e8f0; }
+  .check { font-size: 1.2em; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.85rem; color: #4b5563; }
+  .badge { display: inline-block; font-size: 0.75rem; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Home Automation Beginner Manual <span class="badge">Free &bull; Local-first</span></h1>
+  <p class="subtitle">Automate lights, reminders, shopping lists, and appliance rules with AI&mdash;privately, with no cloud cameras. Published by <strong>Asdale Dynamics, LLC</strong>.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="routines.html">Routines</a>
+  <a href="privacy.html">Privacy</a>
+</nav>
+
+<p>Welcome to the beginner manual for automating your home routines with AI, brought to you by Asdale Dynamics, LLC. This guide is written for people who are not software engineers. If you can install an app on your phone and plug a device into a wall outlet, you can follow these steps. Everything here uses free tools, keeps your data inside your home, and never requires a cloud camera.</p>
+
+<h2>What this manual covers</h2>
+<p>This manual walks you through setting up a privacy-first home automation hub that can:</p>
+<ul>
+  <li>Turn lights on and off on a schedule or by voice</li>
+  <li>Speak reminders through your smart speakers</li>
+  <li>Maintain a shared shopping list anyone in the household can add to</li>
+  <li>Run appliance rules, such as turning off a space heater when no one is home</li>
+  <li>Do all of this locally, without sending video or audio to the cloud</li>
+</ul>
+
+<h2>Who this is for</h2>
+<p>This guide is written for homeowners and renters who want smarter homes without monthly subscription fees, caregivers who need reliable reminders, beginners exploring AI and home automation, and anyone who prefers their home data to stay inside their own walls. No coding experience is required.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>A spare computer or a Raspberry Pi (Raspberry Pi 4 or newer recommended, 4 GB RAM or more)</li>
+  <li>An Ethernet cable and access to your home Wi-Fi router</li>
+  <li>About two hours of uninterrupted time</li>
+  <li>Optional: smart lights, smart plugs, or a smart speaker that work with Home Assistant</li>
+  <li>Optional: a printer for the routine planner</li>
+</ul>
+
+<h2>Step 1: Pick your automation hub</h2>
+<p>The heart of this setup is <strong>Home Assistant</strong>, a free open-source home automation platform. It runs locally on your hardware, so your routines keep working even if your internet goes down.</p>
+<p>Choose one of the following:</p>
+<ul>
+  <li><strong>Raspberry Pi 4 or 5</strong> with a 32 GB or larger microSD card</li>
+  <li>An old laptop or desktop you already own</li>
+  <li>A virtual machine on a server you already run</li>
+</ul>
+
+<h2>Step 2: Install Home Assistant OS</h2>
+<ol>
+  <li>Download the Home Assistant Operating System image for your hardware from the official Home Assistant website.</li>
+  <li>Download the free BalenaEtcher tool to flash the image to your microSD card or USB drive.</li>
+  <li>Flash the image, insert the card into your device, and connect it to your router with an Ethernet cable.</li>
+  <li>Power on the device. It will take a few minutes to boot.</li>
+</ol>
+<p>On your phone or laptop connected to the same Wi-Fi network, open a web browser and go to:</p>
+<pre><code>http://homeassistant.local:8123</code></pre>
+<p>Create your first user account when the setup wizard appears.</p>
+
+<h2>Step 3: Install the Ollama add-on for local AI</h2>
+<p>This manual uses Ollama to run a language model entirely inside your home. Nothing leaves your network.</p>
+<ol>
+  <li>In Home Assistant, go to Settings &gt; Add-ons &gt; Add-on Store.</li>
+  <li>Search for "Ollama" and install the official Ollama add-on.</li>
+  <li>Start the add-on and enable "Show in sidebar."</li>
+  <li>Open Ollama from the sidebar and run: <code>ollama pull phi3</code></li>
+</ol>
+
+<h2>Step 4: Create your first automation</h2>
+<p>Bedtime routine: at 10:00 pm on weeknights, dim the living room lights and announce a reminder to lock the front door.</p>
+<ol>
+  <li>In Home Assistant, go to Settings &gt; Automations &amp; Scenes &gt; Add Automation.</li>
+  <li>Set the trigger to Time at 22:00, Monday through Friday.</li>
+  <li>Add an action to turn on the living room light with brightness at 30 percent.</li>
+  <li>Add a second action to send a notification: "Bedtime reminder: please lock the front door."</li>
+  <li>Save the automation and toggle it on.</li>
+</ol>
+
+<h2>Printable routine planner</h2>
+<p>Fill this out with your household and post it on the refrigerator:</p>
+<table>
+  <thead>
+    <tr><th>Time</th><th>Days</th><th>Routine</th><th>Device or Action</th><th>Done?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>7:00 am</td><td>Mon&ndash;Fri</td><td>Wake up</td><td>Kitchen lights on</td><td class="check">[&nbsp;]</td></tr>
+    <tr><td>8:00 am</td><td>Weekdays</td><td>Leave for work</td><td>Thermostat to 65&deg;F</td><td class="check">[&nbsp;]</td></tr>
+    <tr><td>6:00 pm</td><td>Mon&ndash;Fri</td><td>Return home</td><td>Porch light on</td><td class="check">[&nbsp;]</td></tr>
+    <tr><td>8:30 pm</td><td>Weeknights</td><td>Bedtime prep</td><td>Living room lights dim</td><td class="check">[&nbsp;]</td></tr>
+    <tr><td>10:00 pm</td><td>Weeknights</td><td>Sleep</td><td>All lights off, door locked</td><td class="check">[&nbsp;]</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h3>Next steps</h3>
+  <p>Read the full routines chapter to build lighting schedules, spoken reminders, a shared shopping list, and appliance safety rules. Then read the privacy chapter to keep everything local.</p>
+  <p><a href="routines.html">&rarr; Read the Routines chapter</a></p>
+  <p><a href="privacy.html">&rarr; Read the Privacy chapter</a></p>
+</div>
+
+<footer>
+  <p>Written and published by <strong>Asdale Dynamics, LLC</strong>, a beginner-friendly AI education, books, and tools company founded by Dylan Asdale, registered nurse and AI author of <em>The Massive AI Manual</em>. Hub site: dylanasdale.github.io</p>
+  <p>Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+</footer>
+</body>
+</html>

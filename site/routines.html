@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routines &mdash; AI Home Automation Beginner Manual</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #1f2937; max-width: 720px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  header { border-bottom: 2px solid #111827; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.75rem; margin: 0 0 8px 0; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin-top: 28px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 1.1rem; margin-top: 22px; }
+  .subtitle { color: #4b5563; font-size: 1rem; }
+  nav { margin: 16px 0; padding: 12px 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; }
+  nav a { margin-right: 16px; text-decoration: none; color: #2563eb; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: transparent; padding: 0; font-size: 0.9em; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0; background: #f9fafb; }
+  .card h3 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+  th { background: #e2e8f0; }
+  .check { font-size: 1.2em; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.85rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Routines: Lights, Reminders, Shopping Lists, Appliance Rules</h1>
+  <p class="subtitle">Turn your Home Assistant hub into a working home manager. Part of the AI Home Automation Beginner Manual by <strong>Asdale Dynamics, LLC</strong>.</p>
+</header>
+
+<nav>
+  <a href="index.html">&larr; Home</a>
+  <a href="privacy.html">Privacy &rarr;</a>
+</nav>
+
+<p>This chapter covers four kinds of routines: lighting schedules, spoken reminders, a shared shopping list, and appliance safety rules. Each includes exact steps you can follow in Home Assistant.</p>
+
+<h2>Routine 1: Lights that follow your day</h2>
+<p>Add at least one smart light or smart plug to Home Assistant (Settings &gt; Devices &gt; Services) and note its entity name, for example <code>light.bedroom_lamp</code>.</p>
+
+<h3>Wake-up lights</h3>
+<ol>
+  <li>Settings &gt; Automations &amp; Scenes &gt; Add Automation. Name it "Weekday wake-up lights."</li>
+  <li>Trigger: Time at 07:00, Monday through Friday.</li>
+  <li>Action: Call service &gt; Light: Turn on. Choose your bedroom light. Brightness 10 percent, warm white.</li>
+  <li>Action: Wait 15 minutes.</li>
+  <li>Action: Call service &gt; Light: Turn on. Brightness 100 percent.</li>
+  <li>Save and enable.</li>
+</ol>
+
+<h3>Away mode</h3>
+<ol>
+  <li>Install the Home Assistant app on family phones and enable location tracking.</li>
+  <li>Automation "Turn off lights when away." Trigger: Home changes from home to not_home.</li>
+  <li>Condition: wait until no person is home for ten minutes.</li>
+  <li>Action: Call service &gt; Home Assistant: Turn off all lights.</li>
+  <li>Add a companion automation to turn entry and kitchen lights on when someone arrives home.</li>
+</ol>
+
+<h3>Sunset lights</h3>
+<ol>
+  <li>Automation "Porch light at sunset." Trigger: Sun &gt; Sunset. Action: Turn on the porch light.</li>
+  <li>Automation "Porch light off at bedtime." Trigger: Time at 23:00 daily. Action: Turn off the porch light.</li>
+</ol>
+
+<h2>Routine 2: Spoken reminders</h2>
+<p>Set up notifications under Settings &gt; Devices &gt; Services &gt; Notification Services, then enable the Home Assistant mobile app for each phone.</p>
+
+<h3>Medication reminder (8:00 pm daily)</h3>
+<ol>
+  <li>Trigger: Time at 20:00, every day.</li>
+  <li>Action: Send notification: "Time for evening medication. Please check the pill organizer."</li>
+  <li>Optional: add a speak action through your smart speaker.</li>
+</ol>
+
+<h3>Slow cooker check (5:45 pm weekdays)</h3>
+<ol>
+  <li>Trigger: Time at 17:45, Monday through Friday.</li>
+  <li>Message: "Dinner reminder: check the slow cooker and set the table."</li>
+</ol>
+
+<h3>Bedtime routine reminder (9:30 pm daily)</h3>
+<ol>
+  <li>Trigger: Time at 21:30, every day.</li>
+  <li>Message: "Bedtime routine: lock doors, turn off stove, set alarm."</li>
+</ol>
+
+<h3>Customizing reminder text with Ollama</h3>
+<p>Open Ollama in the Home Assistant sidebar and ask:</p>
+<pre><code>Rewrite this medication reminder to be gentle and encouraging:
+Time for evening medication.</code></pre>
+<p>Copy the result into your automation message field. The model runs locally, so nothing leaves your home.</p>
+
+<h2>Routine 3: Shared shopping list</h2>
+<ol>
+  <li>Settings &gt; Devices &amp; Services &gt; Helpers &gt; Create Helper &gt; Shopping list &gt; name it "Family Groceries."</li>
+  <li>Open the Home Assistant app &gt; Shopping List &gt; Family Groceries to add items.</li>
+  <li>Tap the checkbox when an item is bought.</li>
+  <li>Add a Shopping List card to your dashboard so everyone can see it.</li>
+</ol>
+<p>Before shopping, ask Ollama to organize the list by store section:</p>
+<pre><code>Organize this shopping list by grocery store section:
+milk, eggs, bread, chicken, apples, broccoli, toilet paper, detergent.</code></pre>
+
+<h2>Routine 4: Appliance rules</h2>
+<p>Always test appliance automations with a lamp before using them with heaters or cookers.</p>
+
+<h3>Space heater safety rule</h3>
+<ol>
+  <li>Plug the heater into a smart plug and add it to Home Assistant (e.g. <code>switch.space_heater</code>).</li>
+  <li>Automation "Space heater off when away." Trigger: Home changes to not_home and no person is home for thirty minutes. Action: Turn off the plug.</li>
+  <li>Automation "Space heater on when home." Trigger: any person arrives home. Condition: temperature below 68&deg;F (optional). Action: Turn on the plug.</li>
+</ol>
+
+<h3>Coffee maker morning rule</h3>
+<ol>
+  <li>Trigger: Time at 06:30, Monday through Friday.</li>
+  <li>Condition: at least one person is home.</li>
+  <li>Action: Turn on the coffee maker plug.</li>
+  <li>Second automation: turn it off at 07:30 am.</li>
+</ol>
+
+<h2>Weekly routine review</h2>
+<p>Every Sunday, check that automations are enabled, clear bought items from the shopping list, and ask Ollama for improvements:</p>
+<pre><code>Here are my current home routines: [paste your list].
+Suggest one new automation that would save time or improve safety.</code></pre>
+
+<div class="card">
+  <h3>Related reading</h3>
+  <p><a href="index.html">&larr; Back to the getting started guide</a></p>
+  <p><a href="privacy.html">&rarr; Read the Privacy chapter &rarr;</a></p>
+</div>
+
+<footer>
+  <p>Written and published by <strong>Asdale Dynamics, LLC</strong>, a beginner-friendly AI education, books, and tools company founded by Dylan Asdale, registered nurse and AI author of <em>The Massive AI Manual</em>. Hub site: dylanasdale.github.io</p>
+  <p>Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+</footer>
+</body>
+</html>

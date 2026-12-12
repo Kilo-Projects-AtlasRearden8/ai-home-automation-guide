@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy-First Home Automation &mdash; AI Home Automation Beginner Manual</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #1f2937; max-width: 720px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  header { border-bottom: 2px solid #111827; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.75rem; margin: 0 0 8px 0; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin-top: 28px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 1.1rem; margin-top: 22px; }
+  .subtitle { color: #4b5563; font-size: 1rem; }
+  nav { margin: 16px 0; padding: 12px 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; }
+  nav a { margin-right: 16px; text-decoration: none; color: #2563eb; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: transparent; padding: 0; font-size: 0.9em; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0; background: #f9fafb; }
+  .card h3 { margin-top: 0; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.85rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Privacy-First Home Automation</h1>
+  <p class="subtitle">Keep your home automation local: no cloud cameras, no monthly fees, AI that runs inside your house. Part of the AI Home Automation Beginner Manual by <strong>Asdale Dynamics, LLC</strong>.</p>
+</header>
+
+<nav>
+  <a href="routines.html">&larr; Routines</a>
+  <a href="index.html">Home &rarr;</a>
+</nav>
+
+<p>Most commercial smart home products send your phone&rsquo;s commands to the company&rsquo;s servers, and the company&rsquo;s servers talk to your device. Video or voice recordings may be stored in the cloud. That means your routines, camera footage, and voice commands live somewhere outside your home, and a server outage or price change can break your devices.</p>
+
+<p>A local-first system reverses this. Your Home Assistant hub runs inside your house on hardware you control. Automations run on your network. Nothing about your home is uploaded by default.</p>
+
+<h2>No cloud cameras</h2>
+<p>This guide deliberately does not include cloud cameras. Cameras that stream video to a manufacturer&rsquo;s server are the biggest privacy hole in a smart home. If you want cameras, choose models that store video locally (SD card in the camera or a network video recorder on your network) and integrate with Home Assistant through local ONVIF or RTSP. Never use a camera vendor that requires cloud upload just to view your own driveway.</p>
+<p>For this manual we assume no cameras at all. Sensors you can use instead:</p>
+<ul>
+  <li>Door and window contact sensors (local Zigbee or Z-Wave)</li>
+  <li>Motion sensors that trigger lights but do not record video</li>
+  <li>Temperature and humidity sensors</li>
+  <li>Smart plugs that report energy use</li>
+</ul>
+<p>None of these record images or sound.</p>
+
+<h2>Running AI locally with Ollama</h2>
+<p>This manual uses Ollama to run language models inside your home. Ollama downloads a model file once, stores it on your Home Assistant device, and answers questions using your hardware. No prompt, reminder text, or shopping list is sent to an external AI provider.</p>
+<p>To confirm your setup is local:</p>
+<ol>
+  <li>Open Ollama in the Home Assistant sidebar.</li>
+  <li>Run: <code>ollama pull phi3</code></li>
+  <li>Unplug your home internet (WAN cable from your router).</li>
+  <li>Ask Ollama a question through Home Assistant. It should still answer.</li>
+</ol>
+<p>If it works without internet, your AI is fully local.</p>
+
+<h2>Data that stays in your home</h2>
+<p>The following data never leaves your network in this setup:</p>
+<ul>
+  <li>Automation schedules and triggers</li>
+  <li>Shopping list contents</li>
+  <li>Notification and reminder text</li>
+  <li>Sensor readings (temperature, motion, door state)</li>
+  <li>AI prompts and responses from Ollama</li>
+  <li>Home Assistant user accounts and passwords</li>
+</ul>
+<p>Home Assistant stores backups. Keep them on a USB drive plugged into your Home Assistant device, not on a public cloud service.</p>
+
+<h2>Backups</h2>
+<ol>
+  <li>In Home Assistant, go to Settings &gt; System &gt; Backups.</li>
+  <li>Create a full backup and download it to a USB flash drive.</li>
+  <li>Repeat once a month or after you add new automations.</li>
+</ol>
+<p>If your hardware fails, reinstall Home Assistant and restore the backup from the USB drive. No cloud account required.</p>
+
+<h2>Network security</h2>
+<ul>
+  <li>Use a strong, unique password for your Wi-Fi network</li>
+  <li>Set up a guest network for visitors so they cannot reach your Home Assistant device</li>
+  <li>Change the default password on your router</li>
+  <li>Keep Home Assistant updated: Settings &gt; System &gt; Updates</li>
+  <li>Use strong, unique passwords for each family member&rsquo;s Home Assistant account</li>
+</ul>
+
+<h2>What this guide does not do</h2>
+<ul>
+  <li>It does not require accounts with AI companies</li>
+  <li>It does not upload video or audio anywhere</li>
+  <li>It does not sell or share your data</li>
+  <li>It is not a medical device and does not replace professional care</li>
+</ul>
+
+<div class="card">
+  <h3>Related reading</h3>
+  <p><a href="routines.html">&larr; Back to the Routines chapter</a></p>
+  <p><a href="index.html">&larr; Back to the getting started guide</a></p>
+</div>
+
+<footer>
+  <p>Written and published by <strong>Asdale Dynamics, LLC</strong>, a beginner-friendly AI education, books, and tools company founded by Dylan Asdale, registered nurse and AI author of <em>The Massive AI Manual</em>. Hub site: dylanasdale.github.io</p>
+  <p>Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+</footer>
+</body>
+</html>
